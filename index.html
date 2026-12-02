@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Insights – Mini Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --ink:#16233B; --muted:#5A6A85;
+  --line:#D9E1EC; --accent:#2556E8; --accent-ink:#FFFFFF; --warm:#F2A33A;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F1726; --surface:#17223A; --ink:#E8EEF8; --muted:#9AAAC4;
+         --line:#27355A; --accent:#6C93FF; --accent-ink:#0F1726; --warm:#F2B25A; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:'Sora','Manrope',system-ui,sans-serif;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Navbar */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+.logo{font-family:'Sora',sans-serif;font-weight:700;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav ul a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:64px 0}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:16px}
+.hero p{color:var(--muted);max-width:46ch;margin-bottom:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);margin-left:8px}
+.btn:hover{opacity:.88}
+
+/* Hero chart card */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.chart h3{font-size:1rem;margin-bottom:4px}
+.chart small{color:var(--muted)}
+.kpis{display:flex;gap:24px;margin:14px 0 8px}
+.kpis b{display:block;font-family:'Sora',sans-serif;font-size:1.35rem}
+.kpis span{color:var(--muted);font-size:.8rem}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:12px}
+.bars i{flex:1;background:var(--accent);border-radius:5px 5px 0 0;opacity:.85}
+.bars i.hi{background:var(--warm);opacity:1}
+.months{display:flex;gap:8px;margin-top:6px;color:var(--muted);font-size:.7rem}
+.months span{flex:1;text-align:center}
+
+/* Sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:1.7rem;margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{background:var(--surface);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:500;font-size:.92rem}
+ol.steps{padding-left:20px;max-width:60ch}
+ol.steps li{margin-bottom:10px}
+
+/* Contact + footer */
+form{display:grid;gap:14px;max-width:460px}
+label{font-weight:500;font-size:.92rem}
+input,textarea{width:100%;padding:11px 12px;margin-top:5px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+button.btn{cursor:pointer;font:inherit;font-weight:700}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:40px 0}
+  nav ul{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#home">Sales Insights</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#tech">Tech</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero" id="home">
+      <div>
+        <h1>See where your sales grow and where they slip</h1>
+        <p>A data analytics dashboard that turns retail sales records into clear charts, filters and a simple forecast.</p>
+        <a class="btn primary" href="#features">View features</a>
+        <a class="btn ghost" href="#about">About the project</a>
+      </div>
+
+      <div class="chart" role="img" aria-label="Sample monthly sales bar chart">
+        <h3>Monthly sales</h3>
+        <small>Sample data</small>
+        <div class="kpis">
+          <div><b>$2.3M</b><span>Total sales</span></div>
+          <div><b>$286K</b><span>Profit</span></div>
+          <div><b>5,009</b><span>Orders</span></div>
+        </div>
+        <div class="bars">
+          <i style="height:35%"></i><i style="height:28%"></i><i style="height:52%"></i>
+          <i style="height:45%"></i><i style="height:58%"></i><i style="height:62%"></i>
+          <i style="height:48%"></i><i style="height:60%"></i><i style="height:82%"></i>
+          <i style="height:55%"></i><i class="hi" style="height:100%"></i><i style="height:92%"></i>
+        </div>
+        <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About the project</h2>
+      <p class="lead">Store managers often have sales data but no quick way to read it. This mini project cleans the data, finds patterns, and shows them in one dashboard.</p>
+      <ol class="steps">
+        <li>Collect the Superstore sales dataset.</li>
+        <li>Clean and prepare the data with Pandas.</li>
+        <li>Build charts and filters in the dashboard.</li>
+        <li>Add a sales forecast for the next months.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="lead">Everything you need to understand sales at a glance.</p>
+      <div class="grid">
+        <div class="card"><h3>Sales trends</h3><p>Track revenue month by month and spot busy and slow seasons.</p></div>
+        <div class="card"><h3>Region and category filters</h3><p>Narrow the dashboard to any region, category or customer segment.</p></div>
+        <div class="card"><h3>Top products</h3><p>See which sub-categories bring the most sales and profit.</p></div>
+        <div class="card"><h3>Sales forecast</h3><p>Estimate the next months from past trends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="wrap">
+      <h2>Tech stack</h2>
+      <p class="lead">Free tools, easy to set up on any laptop.</p>
+      <div class="tags">
+        <span>Python</span><span>Pandas</span><span>Plotly</span><span>Streamlit</span><span>HTML &amp; CSS</span><span>Kaggle dataset</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>Team</h2>
+      <p class="lead">Replace these with your own names and roles.</p>
+      <div class="grid">
+        <div class="card"><h3>Your Name</h3><p>Data cleaning and analysis</p></div>
+        <div class="card"><h3>Teammate 2</h3><p>Dashboard design</p></div>
+        <div class="card"><h3>Teammate 3</h3><p>Report and testing</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact us</h2>
+      <p class="lead">Questions or feedback about the project? Send us a message.</p>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Message sent';">
+        <label>Name<input type="text" required></label>
+        <label>Email<input type="email" required></label>
+        <label>Message<textarea rows="4" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Sales Insights · Mini project, AI &amp; Data Science</div>
+</footer>
+
+</body>
+</html>
